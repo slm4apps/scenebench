@@ -1,0 +1,5 @@
+{
+  "note": "The per-row numbers (percent) behind the published table. python3 grader/reproduce.py re-grades the result files and checks them against these and against bench.json.",
+  "0.2.1": {"yardstick_all_pass": 23.9, "tool_probe": 25.6, "pic": null, "pin_exact": 96.1},
+  "0.3.0": {"yardstick_all_pass": 26.7, "tool_probe": 29.5, "pic": 66.7, "pin_exact": 99.5}
+}

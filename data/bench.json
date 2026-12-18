@@ -1,0 +1,168 @@
+{
+  "name": "SLM4Apps SceneBench",
+  "version": "1.0",
+  "source_note": "Area scores are the mean of the result rows measured for that area, scored with one scorer per skill and rescored together. A null cell means no result yet; it is shown as 'not run yet'. Each score cell holds the score in percent, the rows measured and the rows in the area. The 0.3.0 column is the 0.2.2 adapter files with the exact adds read by code. PIN exact is the share of the 204 exact requests answered exactly right, one scorer for every version.",
+  "total_items": 4269,
+  "areas": [
+    {
+      "code": "OBJ",
+      "name": "Make one thing",
+      "items": 1212
+    },
+    {
+      "code": "LAY",
+      "name": "Lay out a scene",
+      "items": 1031
+    },
+    {
+      "code": "PIN",
+      "name": "Place exactly",
+      "items": 204
+    },
+    {
+      "code": "CHG",
+      "name": "Change what is there",
+      "items": 841
+    },
+    {
+      "code": "FIN",
+      "name": "Camera, light, text, finish",
+      "items": 377
+    },
+    {
+      "code": "MOV",
+      "name": "Make it move",
+      "items": 30
+    },
+    {
+      "code": "TLS",
+      "name": "Blender tools",
+      "items": 108
+    },
+    {
+      "code": "CHT",
+      "name": "Talk",
+      "items": 344
+    },
+    {
+      "code": "PIC",
+      "name": "Picture to scene",
+      "items": 24
+    },
+    {
+      "code": "SHW",
+      "name": "Whole scenes",
+      "items": 98
+    }
+  ],
+  "columns": [
+    {
+      "id": "v021",
+      "label": "0.2.1"
+    },
+    {
+      "id": "v030",
+      "label": "0.3.0"
+    }
+  ],
+  "scores": {
+    "v021": {
+      "OBJ": {
+        "score_pct": 68.9,
+        "rows_measured": 3,
+        "rows_in_area": 3
+      },
+      "LAY": {
+        "score_pct": 22.2,
+        "rows_measured": 5,
+        "rows_in_area": 5
+      },
+      "PIN": {
+        "score_pct": 93.7,
+        "rows_measured": 2,
+        "rows_in_area": 2
+      },
+      "CHG": {
+        "score_pct": 58.8,
+        "rows_measured": 3,
+        "rows_in_area": 3
+      },
+      "FIN": {
+        "score_pct": 6.8,
+        "rows_measured": 1,
+        "rows_in_area": 1
+      },
+      "MOV": {
+        "score_pct": 53.3,
+        "rows_measured": 1,
+        "rows_in_area": 1
+      },
+      "TLS": {
+        "score_pct": 10.4,
+        "rows_measured": 3,
+        "rows_in_area": 3
+      },
+      "CHT": {
+        "score_pct": 85.7,
+        "rows_measured": 3,
+        "rows_in_area": 3
+      },
+      "PIC": null,
+      "SHW": null
+    },
+    "v030": {
+      "OBJ": {
+        "score_pct": 72.2,
+        "rows_measured": 3,
+        "rows_in_area": 3
+      },
+      "LAY": {
+        "score_pct": 29.6,
+        "rows_measured": 5,
+        "rows_in_area": 5
+      },
+      "PIN": {
+        "score_pct": 99.5,
+        "rows_measured": 1,
+        "rows_in_area": 2
+      },
+      "CHG": {
+        "score_pct": 65.4,
+        "rows_measured": 3,
+        "rows_in_area": 3
+      },
+      "FIN": {
+        "score_pct": 96.6,
+        "rows_measured": 1,
+        "rows_in_area": 1
+      },
+      "MOV": {
+        "score_pct": 43.3,
+        "rows_measured": 1,
+        "rows_in_area": 1
+      },
+      "TLS": {
+        "score_pct": 11.7,
+        "rows_measured": 3,
+        "rows_in_area": 3
+      },
+      "CHT": {
+        "score_pct": 96.4,
+        "rows_measured": 3,
+        "rows_in_area": 3
+      },
+      "PIC": {
+        "score_pct": 66.7,
+        "rows_measured": 1,
+        "rows_in_area": 1
+      },
+      "SHW": null
+    }
+  },
+  "pin_exact_pct": {
+    "v021": 96.1,
+    "v030": 99.5
+  },
+  "pin_exact_n": 204,
+  "scored_on": "Scored on all items of each test set, clean or not, never on the 3,128-item clean subset alone. Row sizes (items scored per row, same for both versions): OBJ 1,268 / 150 / 40; LAY 716 / 60 / 36 / 24 / 50; PIN 204 / 204; CHG 811 / 150 / 30; FIN 205; MOV 30; TLS 78 / 18 / 12; CHT 152 / 231 / 150; PIC 24 (0.3.0 only). The sets were scored before the release set was deduplicated, so a row can hold more items than the area has here, and FIN is the 205 items marked not clean (they were used to pick checkpoints). A clean-only score was not computed."
+}
