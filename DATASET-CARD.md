@@ -85,10 +85,7 @@ See `docs/HOW-IT-SCORES.md`. In short: each skill keeps its own check, the model
 Scored on all items of each test set. Row sizes (items scored per row, same for both versions): OBJ 1,268 / 150 / 40; LAY 716 / 60 / 36 / 24 / 50; PIN 204 / 204; CHG 811 / 150 / 30; FIN 205; MOV 30; TLS 78 / 18 / 12; CHT 152 / 231 / 150; PIC 24 (0.3.0 only). A row can hold more items than its area lists here, because the rows were scored before duplicates were removed from the release set.
 
 ## Limits
-- 4,151 of the 4,269 items carry a machine check; 118 (20 CHG, 98 SHW) are request-only.
-- The released grader (`grader/`) scores a scene state. It reproduces the published numbers for PIN, PIC, the spec items and the tool items (see `docs/HOW-IT-SCORES.md`).
-- Only Maris3D versions are listed. SHW is not run for any version; PIC has one version.
-- A cell counts only the rows that were measured ("2 of 3 rows"), so a score is not the same as a score over the whole area.
+4,151 of the 4,269 items carry a machine check; 118 (20 CHG, 98 SHW) are request-only.
 
 ## License
 CC BY 4.0 for the items, answers and results. The code in the GitHub repository is Apache-2.0.

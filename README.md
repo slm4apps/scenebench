@@ -61,7 +61,7 @@ Full steps and the rules for fair comparisons: [docs/RUN-IT.md](docs/RUN-IT.md).
 Each cell is the score in percent and how many of the area's rows have a result. "not run yet" means no result exists, never zero. The columns are versions of Maris3D for Blender. The 0.3.0 column is the 0.2.2 adapter files with the exact adds read by code, so PIN shows 1 of 2 rows. PIN exact is the share of the 204 exact requests answered exactly right, one scorer for every version. Every number is in [`data/bench.json`](data/bench.json).
 
 ## What is in this repository
-- [`data/scenebench-1.0.jsonl`](data/scenebench-1.0.jsonl): the 4,269 items, one per line: `id`, `area`, `skill`, `clean`, `request`, optional `scene_before`, and a tool-neutral check: `checks` (spec checks on the finished scene) or `expect` (the expected end state: objects, counts, relations, size, colour, or "reply only"). 3,128 items are clean test items: held out and checked for overlap with the training sets of the listed versions.
+- [`data/scenebench-1.0.jsonl`](data/scenebench-1.0.jsonl): the 4,269 items, one per line: `id`, `area`, `skill`, `clean`, `request`, optional `scene_before`, and a tool-neutral check: `checks` (spec checks on the finished scene) or `expect` (the expected end state: objects, counts, relations, size, colour, or "reply only"). 4,151 items carry a machine check; the other 118 (20 CHG, 98 SHW) are request-only. 3,128 items are clean test items: held out and checked for overlap with the training sets of the listed versions.
 - [`grader/scenebench_grader.py`](grader/scenebench_grader.py): scores any model's scene against an item. [`grader/example_adapter.py`](grader/example_adapter.py): an adapter for any tool-calling chat endpoint with a small stand-in scene. [`grader/reproduce.py`](grader/reproduce.py): re-grades the shipped results.
 - [`data/results/`](data/results): the scene each listed version produced for the items the grader covers, and the published numbers they are compared with.
 - [`pictures/`](pictures): the 24 pictures of the PIC area (renders of simple hand-built scenes).
@@ -84,12 +84,6 @@ Each score is over all items of that row's test set. Row sizes (items scored per
 - [DATASET-CARD.md](DATASET-CARD.md): the Hugging Face dataset card.
 - [docs/HOW-IT-SCORES.md](docs/HOW-IT-SCORES.md): what a score means.
 - [docs/RUN-IT.md](docs/RUN-IT.md): how to run a model on it.
-
-## Limits
-- 4,151 of the 4,269 items carry a machine check. The other 118 (20 CHG edit requests and the 98 SHW whole-scene requests) are request-only.
-- The grader scores a scene state, so one adapter per app is needed. It reproduces the published numbers for PIN, PIC, the spec items and the tool items; `python3 grader/reproduce.py` shows each one next to the published figure (see [docs/HOW-IT-SCORES.md](docs/HOW-IT-SCORES.md)). The word-level areas (most of OBJ, LAY, CHG, FIN, CHT) were scored by earlier scorers on the models' own answer format; the released grader checks the same requests on the finished scene and gives its own numbers.
-- Only Maris3D versions are listed. SHW is not run for any version; PIC has one version.
-- A cell counts only the rows that were measured, so a score is not the same as a score over the whole area.
 
 ## License
 Code: Apache-2.0 ([LICENSE](LICENSE)). Items, answers and results: CC BY 4.0 ([LICENSE-DATA.txt](LICENSE-DATA.txt)).

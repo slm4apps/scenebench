@@ -33,7 +33,7 @@ PIN gives an exact sentence with name, place and size typed in. The PIN exact fi
 A cell with no result file is shown as "not run yet", never as zero. SHW is not run for any listed version, and PIC is not run for 0.2.1.
 
 ## Reading the table
-- Compare versions inside one row; the area scores are not summed into one headline here.
+- Compare versions inside one row.
 - The columns are versions of Maris3D for Blender. The 0.3.0 column is the 0.2.2 adapter files with the exact adds read by code, so its PIN cell has 1 of 2 rows.
 - An area score is the mean of the result rows measured for that area, not a score over every item in it.
 
