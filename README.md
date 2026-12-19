@@ -1,12 +1,26 @@
-<p align="center"><img src="docs/img/banner.png" alt="SLM4Apps SceneBench: small language models for the apps you already use" width="100%"></p>
+<p align="center"><img src="docs/img/banner.png" alt="SceneBench: a test set for models that build and edit 3D scenes" width="100%"></p>
 
-# SLM4Apps SceneBench
+# SceneBench
 
-**Small language models for the apps you already use.**
+**A test set for models that build and edit 3D scenes from plain English.**
 
-SceneBench is an app-independent benchmark for small models that drive 3D apps with tools. A request goes in, the model answers with tool calls, and the result is checked on the scene that comes out. 4,269 items in 10 areas, with the items, the answers to check against, and the results of every version measured so far.
+You give your model a request such as *"put a red chair next to the table"*. It answers with tool calls, your app runs them, and SceneBench checks the scene that comes out: the right objects, in the right place, at the right size and colour. It does not matter which app or which tools you use, because the checks look at the finished scene, not at the calls.
+
+There are 4,269 requests in 10 areas, from making a single object to changing an existing scene, cameras and lights, animation, small talk and picture-to-scene. The grader, the answers to check against and the results of every model measured so far are all included. SceneBench is part of [slm4apps](https://slm4apps.github.io/).
 
 ![How SceneBench works: request, your model, scene, check](docs/img/how-it-works.png)
+
+## Use it
+
+1. **Check your copy** (Python 3 only): `python3 scripts/verify.py`
+2. **Run your model.** Send each request to your model and run its tool calls on a scene you can read back as JSON. For a first run without a 3D app, the example adapter talks to any OpenAI-style chat endpoint that supports tool calls and runs the calls on a small stand-in scene:
+   ```
+   python3 grader/example_adapter.py --area PIN --limit 20 --endpoint http://127.0.0.1:8080/v1/chat/completions --model my-model
+   ```
+3. **Grade.** `grade(item, after, before=before, reply=text)` in `grader/scenebench_grader.py` returns pass or fail with the reasons; `summarise` gives the percent per area.
+4. **Report** the score per area with the number of items behind it, and say whether you ran all items or only the `clean` ones (held out from training).
+
+Full steps and the rules for fair comparisons: [docs/RUN-IT.md](docs/RUN-IT.md). What a score means: [docs/HOW-IT-SCORES.md](docs/HOW-IT-SCORES.md).
 
 ## The 10 areas
 
@@ -18,7 +32,7 @@ SceneBench is an app-independent benchmark for small models that drive 3D apps w
 | CHG | Change what is there | 841 | move, resize, recolour, remove, copy, undo on a scene already built |
 | FIN | Camera, light, text, finish | 377 | the words for cameras, lights, text, aiming, attaching, shading, scene settings |
 | MOV | Make it move | 30 | animate things: spin, grow, bounce, path |
-| TLS | Blender tools | 108 | one request per Blender tool operation (26 tools), checked on the finished scene |
+| TLS | Blender tools | 108 | Blender tool operations: three requests for each of 26 tools, plus 18 parenting and 12 geometry-nodes requests, checked on the finished scene |
 | CHT | Talk | 344 | thanks, praise, small talk and questions: answer in words, leave the scene alone |
 | PIC | Picture to scene | 24 | a picture in: name what it shows, then build it; thing, count, colour |
 | SHW | Whole scenes | 98 | the Christmas street and the station, request by request |
@@ -72,7 +86,7 @@ Each score is over all items of that row's test set. Row sizes (items scored per
 - [docs/RUN-IT.md](docs/RUN-IT.md): how to run a model on it.
 
 ## Limits
-- 4,151 of the 4,269 items carry a machine check. The other 118 (20 CHG "look" items and the 98 SHW whole-scene requests) are request-only.
+- 4,151 of the 4,269 items carry a machine check. The other 118 (20 CHG edit requests and the 98 SHW whole-scene requests) are request-only.
 - The grader scores a scene state, so one adapter per app is needed. It reproduces the published numbers for PIN, PIC, the spec items and the tool items; `python3 grader/reproduce.py` shows each one next to the published figure (see [docs/HOW-IT-SCORES.md](docs/HOW-IT-SCORES.md)). The word-level areas (most of OBJ, LAY, CHG, FIN, CHT) were scored by earlier scorers on the models' own answer format; the released grader checks the same requests on the finished scene and gives its own numbers.
 - Only Maris3D versions are listed. SHW is not run for any version; PIC has one version.
 - A cell counts only the rows that were measured, so a score is not the same as a score over the whole area.

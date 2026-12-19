@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SLM4Apps SceneBench</title>
+<title>SceneBench</title>
 <style>
 :root{--ink:#15130F;--paper:#F6F1E7;--signal:#FF5A1F;--sand:#D9D0BD}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif}
@@ -11,9 +11,11 @@ thead th{background:var(--ink);color:var(--paper)}td small{display:block;color:#
 td.nr{color:#5b564b;font-style:italic}tr.pin th,tr.pin td{background:var(--sand)}b{font-variant-numeric:tabular-nums}
 img{max-width:100%;height:auto;display:block;margin:16px 0}a{color:#C2410C}p.links a{font-weight:600;margin-right:18px}footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--sand);font-weight:600}p.note{font-size:.9rem;color:#5b564b}
 </style></head><body><main>
-<h1>SLM4Apps SceneBench</h1>
-<p class="tag">Small language models for the apps you already use.</p>
-<p>An app-independent benchmark for small models that drive 3D apps with tools: 4,269 items in 10 areas.</p>
+<h1>SceneBench</h1>
+<p class="tag">A test set for models that build and edit 3D scenes from plain English.</p>
+<p>You give your model a request such as &ldquo;put a red chair next to the table&rdquo;. It answers with tool calls, your app runs them, and SceneBench checks the scene that comes out: the right objects, in the right place, at the right size and colour. It does not matter which app or which tools you use, because the checks look at the finished scene, not at the calls. There are 4,269 requests in 10 areas. The grader, the answers to check against and the results of every model measured so far are included. SceneBench is part of slm4apps.</p>
+<h2>Use it</h2>
+<ol><li>Check your copy: <code>python3 scripts/verify.py</code></li><li>Send each request to your model and run its tool calls on a scene you can read back as JSON. The example adapter, <code>grader/example_adapter.py</code>, does this for any OpenAI-style chat endpoint that supports tool calls, on a small stand-in scene.</li><li>Grade the scene with <code>grade(item, after, before=before, reply=text)</code> in <code>grader/scenebench_grader.py</code>. It returns pass or fail with the reasons.</li><li>Report the score per area with the number of items behind it, and say whether you ran all items or only the <code>clean</code> ones (held out from training).</li></ol>
 <p class="links"><a href="https://github.com/slm4apps/scenebench">GitHub repository</a><a href="https://huggingface.co/datasets/slm4apps/scenebench">Hugging Face dataset</a><a href="https://slm4apps.github.io/">slm4apps</a></p>
 <img src="../docs/img/how-it-works.png" alt="How SceneBench works: a request goes to your model, the model answers with tool calls, the calls run on the scene, and the scene is checked." width="1560" height="468">
 <h2>The 10 areas</h2>

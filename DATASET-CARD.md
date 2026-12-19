@@ -1,5 +1,5 @@
 ---
-pretty_name: SLM4Apps SceneBench
+pretty_name: SceneBench
 language:
 - en
 license: cc-by-4.0
@@ -15,15 +15,25 @@ tags:
 viewer: false
 ---
 
-<p align="center"><img src="docs/img/banner.png" alt="SLM4Apps SceneBench" width="100%"></p>
+<p align="center"><img src="docs/img/banner.png" alt="SceneBench: a test set for models that build and edit 3D scenes" width="100%"></p>
 
-# SLM4Apps SceneBench
+# SceneBench
 
-**Small language models for the apps you already use.**
+**A test set for models that build and edit 3D scenes from plain English.**
 
-An app-independent benchmark for small models that drive 3D apps with tools. Task: tool-calling. 4,269 items (size category 1K<n<10K) in 10 areas.
+You give your model a request such as *"put a red chair next to the table"*. It answers with tool calls, your app runs them, and SceneBench checks the scene that comes out: the right objects, in the right place, at the right size and colour. It does not matter which app or which tools you use, because the checks look at the finished scene, not at the calls.
 
-![How SceneBench works](docs/img/how-it-works.png)
+There are 4,269 requests in 10 areas (size category 1K<n<10K). The grader, the answers to check against and the results of every model measured so far are included. SceneBench is part of [slm4apps](https://slm4apps.github.io/). The code is in the [GitHub repository](https://github.com/slm4apps/scenebench).
+
+![How SceneBench works: request, your model, scene, check](docs/img/how-it-works.png)
+
+## Use it
+1. Download the items: `data/scenebench-1.0.jsonl`, one request per line. Check your copy against `data/SHA256SUMS`.
+2. Send each request to your model and run its tool calls on a scene you can read back as JSON.
+3. Grade the scene with `grade(item, after, before=before, reply=text)` in `grader/scenebench_grader.py` (in the GitHub repository). It returns pass or fail with the reasons.
+4. Report the score per area with the number of items behind it, and say whether you ran all items or only the `clean` ones (held out from training).
+
+Steps and the rules for fair comparisons: `docs/RUN-IT.md` in the repository.
 
 ## Areas and item counts
 
@@ -35,7 +45,7 @@ An app-independent benchmark for small models that drive 3D apps with tools. Tas
 | CHG | Change what is there | 841 | move, resize, recolour, remove, copy, undo on a scene already built |
 | FIN | Camera, light, text, finish | 377 | the words for cameras, lights, text, aiming, attaching, shading, scene settings |
 | MOV | Make it move | 30 | animate things: spin, grow, bounce, path |
-| TLS | Blender tools | 108 | one request per Blender tool operation (26 tools), checked on the finished scene |
+| TLS | Blender tools | 108 | Blender tool operations: three requests for each of 26 tools, plus 18 parenting and 12 geometry-nodes requests, checked on the finished scene |
 | CHT | Talk | 344 | thanks, praise, small talk and questions: answer in words, leave the scene alone |
 | PIC | Picture to scene | 24 | a picture in: name what it shows, then build it; thing, count, colour |
 | SHW | Whole scenes | 98 | the Christmas street and the station, request by request |

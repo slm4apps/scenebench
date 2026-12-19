@@ -1,9 +1,11 @@
 # How SceneBench scores
 
+SceneBench gives your model a plain-English request about a 3D scene, runs the model's tool calls on a scene, and checks the scene that comes out. This page says what a score means. To run it, see [RUN-IT.md](RUN-IT.md).
+
 Every number below is in `data/bench.json`, and `python3 scripts/verify.py` checks that file against the items. The grader is `grader/scenebench_grader.py`.
 
 ## What an item is
-One request in plain words. The model answers with tool calls (or, for Talk, with words). Items are grouped into 10 areas by what a person asks for:
+One request in plain words, such as "put a red chair next to the table". The model answers with tool calls (or, for Talk, with words). Items are grouped into 10 areas by what a person asks for:
 
 | Area | What is asked |
 |---|---|
@@ -13,13 +15,13 @@ One request in plain words. The model answers with tool calls (or, for Talk, wit
 | CHG · Change what is there | move, resize, recolour, remove, copy, undo on a scene already built |
 | FIN · Camera, light, text, finish | the words for cameras, lights, text, aiming, attaching, shading, scene settings |
 | MOV · Make it move | animate things: spin, grow, bounce, path |
-| TLS · Blender tools | one request per tool operation (26 tools), checked on the finished scene |
+| TLS · Blender tools | Blender tool operations: three requests for each of 26 tools, plus 18 parenting and 12 geometry-nodes requests, checked on the finished scene |
 | CHT · Talk | thanks, praise, small talk and questions: answer in words, leave the scene alone |
 | PIC · Picture to scene | a picture in: name what it shows, then build it (thing, count, colour) |
 | SHW · Whole scenes | the Christmas street and the station, request by request |
 
 ## Checked on the scene
-Tool-call items are checked on the scene that results from the calls, not on the text of the calls. TLS compares the scene before and after. Talk items pass when the scene is left alone.
+The grader never sees the tool calls, so it does not matter which app or which tools you use. Tool-call items are checked on the scene that results from the calls, not on the text of the calls. TLS compares the scene before and after. Talk items pass when the scene is left alone.
 
 ## One check per skill
 Each skill keeps its own check (spec checks, assertions on before and after, an exact add, thing / count / colour, expected objects and relations, expected changes, or reply-only). Inside an area, a result file is a "row". A cell in the results table shows the score in percent plus how many of the area's rows have a result ("2 of 3 rows").
@@ -48,4 +50,4 @@ Scored on all items of each test set. Row sizes (items scored per row, same for 
 | Spec items (180, all aspects pass) | 43 = 23.9% / 23.9% | 48 = 26.7% / 26.7% |
 | Tool items (78, TLS) | 20 = 25.6% / 25.6% | 23 = 29.5% / 29.5% |
 
-The TLS area score is the mean of its three rows: the 78 tool items, the 18 parenting items and the 12 geometry-nodes items (10.4% for 0.2.1, 11.7% for 0.3.0).
+The TLS area score is the mean of its three rows: the 78 tool items (3 for each of 26 tools), the 18 parenting items and the 12 geometry-nodes items (10.4% for 0.2.1, 11.7% for 0.3.0).

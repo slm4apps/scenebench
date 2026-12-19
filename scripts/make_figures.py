@@ -27,9 +27,9 @@ def save(fig, name):
 
 # 1. banner
 fig = plt.figure(figsize=(12, 3.2), facecolor=INK)
-fig.text(0.05, 0.62, "SLM4Apps SceneBench", color=PAPER, fontsize=38, fontweight="bold", va="center")
-fig.text(0.05, 0.36, "Small language models for the apps you already use.", color=SAND, fontsize=17, va="center")
-fig.text(0.05, 0.14, "%s items  |  %d areas  |  tool calls checked on the scene that comes out" % (format(N, ","), NA), color=SIGNAL, fontsize=14, va="center")
+fig.text(0.05, 0.62, "SceneBench", color=PAPER, fontsize=38, fontweight="bold", va="center")
+fig.text(0.05, 0.36, "A test set for models that build and edit 3D scenes from plain English.", color=SAND, fontsize=17, va="center")
+fig.text(0.05, 0.14, "%s requests  |  %d areas  |  checked on the scene that comes out" % (format(N, ","), NA), color=SIGNAL, fontsize=14, va="center")
 save(fig, "banner.png")
 
 # 2. how it works
